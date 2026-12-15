@@ -2,15 +2,6 @@ import React, { Component } from "react";
 import Slide from "react-awesome-reveal";
 
 class Resume extends Component {
-  getRandomColor() {
-    let letters = "0123456789ABCDEF";
-    let color = "#";
-    for (let i = 0; i < 6; i++) {
-      color += letters[Math.floor(Math.random() * 16)];
-    }
-    return color;
-  }
-
   render() {
     if (!this.props.data) return null;
 
@@ -40,18 +31,29 @@ class Resume extends Component {
       );
     });
 
-    const skills = this.props.data.skills.map((skills) => {
-      const backgroundColor = this.getRandomColor();
-      const className = "bar-expand " + skills.name.toLowerCase();
-      const width = skills.level;
+    const rawSkills = this.props.data.skills || [];
+    const skillGroups =
+      rawSkills.length > 0 && Array.isArray(rawSkills[0].items)
+        ? rawSkills
+        : [
+            {
+              category: "Technical Skills",
+              items: rawSkills.map((skill) => skill.name).filter(Boolean),
+            },
+          ];
 
-      return (
-        <li key={skills.name}>
-          <span style={{ width, backgroundColor }} className={className}></span>
-          <em>{skills.name}</em>
-        </li>
-      );
-    });
+    const skills = skillGroups.map((group) => (
+      <div className="skill-group" key={group.category}>
+        <h4 className="skill-group-title">{group.category}</h4>
+        <ul className="skill-tags">
+          {group.items.map((item) => (
+            <li className="skill-tag" key={item}>
+              {item}
+            </li>
+          ))}
+        </ul>
+      </div>
+    ));
 
     return (
       <section id="resume">
@@ -92,10 +94,7 @@ class Resume extends Component {
             </div>
 
             <div className="nine columns main-col">
-
-              <div className="bars">
-                <ul className="skills">{skills}</ul>
-              </div>
+              <div className="skill-groups">{skills}</div>
             </div>
           </div>
         </Slide>

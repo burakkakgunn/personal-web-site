@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320" width="600" height="320">
+  <defs>
+    <linearGradient id="bgCloud" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b2545"/>
+      <stop offset="100%" stop-color="#134074"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="320" fill="url(#bgCloud)"/>
+  <path d="M180 205 C145 205 120 180 120 150 C120 122 142 100 170 97 C185 68 218 52 252 58 C288 64 314 94 316 128 C345 130 368 154 368 182 C368 205 350 205 326 205 Z" fill="#8da9c4" opacity="0.22" transform="translate(85, 22)"/>
+  <g fill="#eef4ed" opacity="0.9">
+    <polygon points="180,145 220,122 260,145 260,190 220,213 180,190" fill="none" stroke="#64dfdf" stroke-width="3"/>
+    <polygon points="280,120 320,97 360,120 360,165 320,188 280,165" fill="none" stroke="#ffd166" stroke-width="3"/>
+    <polygon points="380,145 420,122 460,145 460,190 420,213 380,190" fill="none" stroke="#4cc9f0" stroke-width="3"/>
+  </g>
+  <circle cx="220" cy="168" r="10" fill="#64dfdf"/>
+  <circle cx="320" cy="143" r="10" fill="#ffd166"/>
+  <circle cx="420" cy="168" r="10" fill="#4cc9f0"/>
+  <text x="36" y="54" fill="#eef4ed" font-family="Arial, sans-serif" font-size="18" font-weight="bold" letter-spacing="2">AZURE · KUBERNETES · OPENSHIFT</text>
+</svg>

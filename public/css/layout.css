@@ -276,6 +276,46 @@ ul#nav li.current a { color: #fe6928; }
 }
 
 /*----------------------------------------------*/
+/*	Skills List (Minimal)
+/*----------------------------------------------*/
+
+.skill-groups {
+   display: flex;
+   flex-direction: column;
+   gap: 20px;
+}
+.skill-group-title {
+   font: 14px/22px 'opensans-bold', sans-serif;
+   color: #313131;
+   text-transform: uppercase;
+   letter-spacing: 1px;
+   margin: 0 0 10px 0;
+}
+.skill-tags {
+   display: flex;
+   flex-wrap: wrap;
+   gap: 8px;
+   margin: 0;
+   padding: 0;
+   list-style: none;
+}
+.skill-tag {
+   display: inline-block;
+   margin: 0;
+   padding: 6px 14px;
+   font: 14px/20px 'opensans-regular', sans-serif;
+   color: #313131;
+   background: #f4f6f9;
+   border: 1px solid #e1e6ed;
+   border-radius: 4px;
+   transition: border-color 0.2s ease, color 0.2s ease;
+}
+.skill-tag:hover {
+   border-color: #0762f9;
+   color: #0762f9;
+}
+
+/*----------------------------------------------*/
 /*	Skill Bars
 /*----------------------------------------------*/
 

@@ -1,5 +1,6 @@
 import React, { Component } from "react";
 import { Fade } from "react-awesome-reveal";
+import { trackEvent } from "../utils/analytics";
 
 class Contact extends Component {
   constructor(props) {
@@ -72,6 +73,10 @@ class Contact extends Component {
       errorMessage: "",
       mailtoHref,
       submitted: true,
+    });
+
+    trackEvent("contact_mailto", {
+      has_subject: Boolean(subjectInput),
     });
 
     window.location.href = mailtoHref;

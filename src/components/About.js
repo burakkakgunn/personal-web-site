@@ -1,6 +1,7 @@
 import React, { Component } from "react";
 import Resume from "../assets/resume.pdf";
 import Fade from "react-awesome-reveal";
+import { trackEvent } from "../utils/analytics";
 class About extends Component {
   render() {
     if (!this.props.data) return null;
@@ -26,7 +27,14 @@ class About extends Component {
               alt="Nordic Giant Profile Pic"
             />
             <p>
-              <a href={Resume} className="button" download="Resume">
+              <a
+                href={Resume}
+                className="button"
+                download="Resume"
+                onClick={() =>
+                  trackEvent("download_resume", { file_name: "resume.pdf" })
+                }
+              >
                 <i className="fa fa-download"></i>Download Resume
               </a>
             </p>

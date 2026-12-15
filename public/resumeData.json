@@ -70,47 +70,177 @@
         "description":"Java 8/11, TypeScript, Spring/SpringBoot Framework, Microservices, Microfrontends, JUnit, Mockito, Sonar."
       }
     ],
-    "skills":[
+    "skills": [
       {
-        "name":"JAVA",
-        "level":"60%"
+        "category": "Backend & Concurrency",
+        "items": [
+          "Java 17/11",
+          "Spring Boot",
+          "Microservices",
+          "Java Executor Framework"
+        ]
       },
       {
-        "name":"ReactJs",
-        "level":"30%"
+        "category": "Architecture & Resilience",
+        "items": [
+          "Domain-Driven Design (DDD)",
+          "CQRS",
+          "Event Sourcing",
+          "Resilience4j (Circuit Breaker)"
+        ]
       },
       {
-        "name":"Python",
-        "level":"10%"
+        "category": "Cloud & DevOps",
+        "items": [
+          "Azure",
+          "Kubernetes",
+          "OpenShift",
+          "Pivotal",
+          "CI/CD Pipelines"
+        ]
       },
       {
-        "name":"CSS",
-        "level":"10%"
+        "category": "Database, Quality & Agile",
+        "items": [
+          "Oracle Database",
+          "SonarQube",
+          "Automated Testing",
+          "Agile"
+        ]
+      },
+      {
+        "category": "Frontend",
+        "items": [
+          "React",
+          "TypeScript"
+        ]
       }
     ]
   },
-  "portfolio":{
-    "projects": [
+  "portfolio": {
+    "items": [
       {
-        "title":"Solar Powered LoRa Based IOT Smart Agriculture Project",
-        "category":"IOT",
-        "image":"img.jpg",
-        "desc":"Long-Range Low-Power Wireless Sensor Network Based on LoRa Technology with User Interface.",
-        "url":"https://www.linkedin.com/in/burakakgunn/"
+        "type": "article",
+        "title": "Applying DDD, CQRS & Event Sourcing in Microservices",
+        "category": "Architecture",
+        "date": "Experience Note",
+        "readTime": "4 min read",
+        "image": "images/portfolio/blog-ddd.svg",
+        "desc": "Lessons from designing scalable microservices with Domain-Driven Design, CQRS, and Event Sourcing in Java & Spring Boot.",
+        "content": [
+          "As backend systems grow, keeping business logic clean and data consistent across service boundaries becomes one of the hardest challenges. Applying Domain-Driven Design (DDD) helps isolate complex domain rules inside clear bounded contexts rather than letting them leak across layers.",
+          "Combining CQRS with Event Sourcing separates write-side state transitions from read-side query models. Instead of storing only the latest snapshot, state changes are captured as immutable domain events—giving us a reliable audit trail, simpler event-driven integration, and consistent data propagation across microservices.",
+          "In practice, the biggest payoff comes from clear aggregate boundaries and explicit domain events that match the business language spoken by product and engineering teams."
+        ],
+        "tags": [
+          "Java 17/11",
+          "Spring Boot",
+          "DDD",
+          "CQRS",
+          "Event Sourcing",
+          "Microservices"
+        ],
+        "url": "https://www.linkedin.com/in/burakakgunn/"
       },
       {
-        "title":"Atrial Fibrillation Classification Using Long-Short Term Memory Model",
-        "category":"Signal Processing",
-        "image":"./images/img.jpg",
-        "desc":"Atrial Fibrillation Classification Using Long-Short Term Memory Model with Python",
-        "url":"https://www.linkedin.com/in/burakakgunn/"
+        "type": "article",
+        "title": "Resilient Spring Boot Services with Resilience4j & Concurrency",
+        "category": "Backend Engineering",
+        "date": "Experience Note",
+        "readTime": "3 min read",
+        "image": "images/portfolio/blog-resilience.svg",
+        "desc": "Preventing cascading failures with Resilience4j Circuit Breakers and tuning concurrency with the Java Executor Framework.",
+        "content": [
+          "In distributed microservice architectures, slow downstream dependencies can quickly exhaust application threads and degrade the entire platform. Integrating Circuit Breaker patterns with Resilience4j lets services fail fast, recover gracefully, and protect upstream callers.",
+          "Alongside fault tolerance, managing concurrency effectively is key to throughput. Using the Java Executor Framework with properly sized thread pools and non-blocking task coordination helps keep latency predictable under load.",
+          "Backing these services with efficient Oracle Database queries, automated tests, and continuous code quality checks via SonarQube ensures both performance and long-term maintainability."
+        ],
+        "tags": [
+          "Java",
+          "Spring Boot",
+          "Resilience4j",
+          "Executor Framework",
+          "Oracle Database",
+          "SonarQube"
+        ],
+        "url": "https://www.linkedin.com/in/burakakgunn/"
       },
       {
-        "title":"ECG Analysis and Filtering Noisy ECG",
-        "category":"Signal Processing",
-        "image":"./images/img.jpg",
-        "desc":"Filtering noisy signal from ecg and ecg analysis with Pyhton in different Libs.",
-        "url":"https://www.linkedin.com/in/burakakgunn/"
+        "type": "article",
+        "title": "Operating Microservices Across Azure, OpenShift & Kubernetes",
+        "category": "Cloud & DevOps",
+        "date": "Experience Note",
+        "readTime": "3 min read",
+        "image": "images/portfolio/blog-cloud.svg",
+        "desc": "Practical takeaways from deploying containerized microservices with Kubernetes, CI/CD pipelines, and Agile delivery.",
+        "content": [
+          "Deploying microservices reliably across cloud and container platforms such as Azure, OpenShift, and Pivotal relies on consistent containerization and repeatable CI/CD pipelines.",
+          "With Kubernetes orchestration, automated health probes, rolling deployments, and resource limits help keep services stable during releases and traffic spikes. Paired with automated testing and SonarQube quality gates in CI/CD, teams can ship faster with confidence.",
+          "Collaborating closely in cross-functional Agile teams—bridging backend services with TypeScript and React frontends—closes the loop between architecture decisions and real user value."
+        ],
+        "tags": [
+          "Azure",
+          "Kubernetes",
+          "OpenShift",
+          "Pivotal",
+          "CI/CD",
+          "React & TypeScript"
+        ],
+        "url": "https://www.linkedin.com/in/burakakgunn/"
+      },
+      {
+        "type": "project",
+        "title": "Solar Powered LoRa Based IoT Smart Agriculture",
+        "category": "IoT & Embedded Systems",
+        "image": "images/portfolio/iot-agriculture.svg",
+        "desc": "Long-range, low-power wireless sensor network based on LoRa technology with a monitoring interface.",
+        "content": [
+          "Designed and implemented a solar-powered wireless sensor network using LoRa communication for smart agriculture.",
+          "Distributed field nodes measure environmental conditions over long distances with low power consumption and forward telemetry to a user interface for real-time monitoring."
+        ],
+        "tags": [
+          "LoRa",
+          "IoT",
+          "Solar Power",
+          "Wireless Sensor Network",
+          "UI Dashboard"
+        ],
+        "url": "https://www.linkedin.com/in/burakakgunn/"
+      },
+      {
+        "type": "project",
+        "title": "Atrial Fibrillation Classification (LSTM)",
+        "category": "Deep Learning & Signal Processing",
+        "image": "images/portfolio/afib-lstm.svg",
+        "desc": "Atrial Fibrillation classification from ECG signals using a Long Short-Term Memory model in Python.",
+        "content": [
+          "Built a deep learning classification pipeline in Python using Long Short-Term Memory (LSTM) networks to distinguish Atrial Fibrillation patterns from normal cardiac rhythms across sequential ECG recordings."
+        ],
+        "tags": [
+          "Python",
+          "LSTM",
+          "Deep Learning",
+          "ECG Analysis",
+          "Signal Processing"
+        ],
+        "url": "https://www.linkedin.com/in/burakakgunn/"
+      },
+      {
+        "type": "project",
+        "title": "ECG Analysis and Noise Filtering",
+        "category": "Signal Processing",
+        "image": "images/portfolio/ecg-filtering.svg",
+        "desc": "Filtering noisy ECG signals and extracting waveform features using Python signal processing libraries.",
+        "content": [
+          "Implemented digital filtering and preprocessing workflows in Python to suppress baseline wander and high-frequency noise from raw ECG recordings, producing cleaner signals for waveform inspection and cardiac feature analysis."
+        ],
+        "tags": [
+          "Python",
+          "Digital Filtering",
+          "ECG",
+          "Signal Processing"
+        ],
+        "url": "https://www.linkedin.com/in/burakakgunn/"
       }
     ]
   }

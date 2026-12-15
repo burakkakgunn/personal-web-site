@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320" width="600" height="320">
+  <defs>
+    <linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f3d3e"/>
+      <stop offset="100%" stop-color="#1b6b5c"/>
+    </linearGradient>
+    <linearGradient id="sun" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffd166"/>
+      <stop offset="100%" stop-color="#f77f00"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="320" fill="url(#bg1)"/>
+  <circle cx="485" cy="78" r="36" fill="url(#sun)" opacity="0.9"/>
+  <g stroke="#ffd166" stroke-width="3" stroke-linecap="round" opacity="0.65">
+    <line x1="485" y1="26" x2="485" y2="14"/>
+    <line x1="485" y1="142" x2="485" y2="130"/>
+    <line x1="433" y1="78" x2="421" y2="78"/>
+    <line x1="549" y1="78" x2="537" y2="78"/>
+    <line x1="448" y1="41" x2="439" y2="32"/>
+    <line x1="531" y1="115" x2="522" y2="106"/>
+  </g>
+  <g fill="none" stroke="#64dfdf" stroke-width="3" opacity="0.7">
+    <path d="M220 140 A55 55 0 0 1 295 140"/>
+    <path d="M200 120 A82 82 0 0 1 315 120"/>
+    <path d="M180 100 A110 110 0 0 1 335 100"/>
+  </g>
+  <rect x="242" y="160" width="30" height="90" rx="6" fill="#e0fbfc" opacity="0.9"/>
+  <circle cx="257" cy="154" r="9" fill="#64dfdf"/>
+  <path d="M80 265 Q200 220 340 255 T560 235 L600 320 L0 320 Z" fill="#114b46" opacity="0.85"/>
+  <rect x="375" y="175" width="76" height="44" rx="4" fill="#2b5876" stroke="#90e0ef" stroke-width="2" transform="skewX(-15)"/>
+  <line x1="395" y1="175" x2="383" y2="219" stroke="#90e0ef" stroke-width="1.5"/>
+  <line x1="418" y1="175" x2="406" y2="219" stroke="#90e0ef" stroke-width="1.5"/>
+  <line x1="370" y1="197" x2="443" y2="197" stroke="#90e0ef" stroke-width="1.5"/>
+  <text x="36" y="54" fill="#e0fbfc" font-family="Arial, sans-serif" font-size="18" font-weight="bold" letter-spacing="2">LORA · IOT · SOLAR</text>
+</svg>
