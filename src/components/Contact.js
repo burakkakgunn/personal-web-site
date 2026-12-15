@@ -2,6 +2,81 @@ import React, { Component } from "react";
 import { Fade } from "react-awesome-reveal";
 
 class Contact extends Component {
+  constructor(props) {
+    super(props);
+    this.state = {
+      contactName: "",
+      contactSubject: "",
+      contactMessage: "",
+      errorMessage: "",
+      mailtoHref: "",
+      submitted: false,
+    };
+
+    this.handleChange = this.handleChange.bind(this);
+    this.handleSubmit = this.handleSubmit.bind(this);
+  }
+
+  handleChange(event) {
+    const { name, value } = event.target;
+    this.setState({
+      [name]: value,
+      errorMessage: "",
+      submitted: false,
+    });
+  }
+
+  handleSubmit(event) {
+    event.preventDefault();
+
+    const recipient = (this.props.data?.email || "").trim();
+    const name = this.state.contactName.trim();
+    const subjectInput = this.state.contactSubject.trim();
+    const message = this.state.contactMessage.trim();
+
+    if (!name || !message) {
+      this.setState({
+        errorMessage: "Please fill in your name and message.",
+        submitted: false,
+      });
+      return;
+    }
+
+    if (!recipient) {
+      this.setState({
+        errorMessage: "Recipient email address is not configured.",
+        submitted: false,
+      });
+      return;
+    }
+
+    const subject = subjectInput || `Website Contact from ${name}`;
+    // Use CRLF (\r\n -> %0D%0A) and encodeURIComponent (%20 for spaces)
+    // so both macOS (Apple Mail) and Windows (Outlook/Mail) preserve formatting.
+    const body = [`Name: ${name}`, "", message].join("\r\n");
+
+    const mailtoHref = `mailto:${recipient}?subject=${encodeURIComponent(
+      subject
+    )}&body=${encodeURIComponent(body)}`;
+
+    if (mailtoHref.length > 1900) {
+      this.setState({
+        errorMessage:
+          "Your message is too long for a direct mail app link. Please shorten it or email directly.",
+        submitted: false,
+      });
+      return;
+    }
+
+    this.setState({
+      errorMessage: "",
+      mailtoHref,
+      submitted: true,
+    });
+
+    window.location.href = mailtoHref;
+  }
+
   render() {
     if (!this.props.data) return null;
 
@@ -12,6 +87,15 @@ class Contact extends Component {
     const zip = this.props.data.address.zip;
     const email = this.props.data.email;
     const message = this.props.data.contactmessage;
+    const {
+      contactName,
+      contactSubject,
+      contactMessage,
+      errorMessage,
+      mailtoHref,
+      submitted,
+    } = this.state;
+
     return (
       <section id="contact">
         <Fade bottom duration={1000}>
@@ -23,82 +107,89 @@ class Contact extends Component {
             </div>
 
             <div className="ten columns">
-            <p className="lead">{message}</p>
+              <p className="lead">{message}</p>
             </div>
           </div>
         </Fade>
 
         <div className="row">
-            <div className="eight columns">
-              <form action="" method="post" id="contactForm" name="contactForm">
-                <fieldset>
-                  <div>
-                    <label htmlFor="contactName">
-                      Name <span className="required">*</span>
-                    </label>
-                    <input
-                      type="text"
-                      defaultValue=""
-                      size="35"
-                      id="contactName"
-                      name="contactName"
-                      onChange={this.handleChange}
-                    />
-                  </div>
+          <div className="eight columns">
+            <form
+              id="contactForm"
+              name="contactForm"
+              onSubmit={this.handleSubmit}
+              noValidate
+            >
+              <fieldset>
+                <div>
+                  <label htmlFor="contactName">
+                    Name <span className="required">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    size="35"
+                    id="contactName"
+                    name="contactName"
+                    value={contactName}
+                    onChange={this.handleChange}
+                    required
+                  />
+                </div>
 
-                  <div>
-                    <label htmlFor="contactEmail">
-                      Email <span className="required">*</span>
-                    </label>
-                    <input
-                      type="text"
-                      defaultValue=""
-                      size="35"
-                      id="contactEmail"
-                      name="contactEmail"
-                      onChange={this.handleChange}
-                    />
-                  </div>
+                <div>
+                  <label htmlFor="contactSubject">Subject</label>
+                  <input
+                    type="text"
+                    size="35"
+                    id="contactSubject"
+                    name="contactSubject"
+                    value={contactSubject}
+                    onChange={this.handleChange}
+                  />
+                </div>
 
-                  <div>
-                    <label htmlFor="contactSubject">Subject</label>
-                    <input
-                      type="text"
-                      defaultValue=""
-                      size="35"
-                      id="contactSubject"
-                      name="contactSubject"
-                      onChange={this.handleChange}
-                    />
-                  </div>
+                <div>
+                  <label htmlFor="contactMessage">
+                    Message <span className="required">*</span>
+                  </label>
+                  <textarea
+                    cols="50"
+                    rows="15"
+                    id="contactMessage"
+                    name="contactMessage"
+                    value={contactMessage}
+                    onChange={this.handleChange}
+                    required
+                  ></textarea>
+                </div>
 
-                  <div>
-                    <label htmlFor="contactMessage">
-                      Message <span className="required">*</span>
-                    </label>
-                    <textarea
-                      cols="50"
-                      rows="15"
-                      id="contactMessage"
-                      name="contactMessage"
-                    ></textarea>
-                  </div>
+                <div>
+                  <button type="submit" className="submit">
+                    Submit
+                  </button>
+                </div>
+              </fieldset>
+            </form>
 
-                  <div>
-                    <button className="submit">Submit</button>
-                    <span id="image-loader">
-                      <img alt="" src="images/loader.gif" />
-                    </span>
-                  </div>
-                </fieldset>
-              </form>
+            {errorMessage && (
+              <div id="message-warning" style={{ display: "block" }}>
+                <i className="fa fa-exclamation-triangle"></i>
+                {errorMessage}
+              </div>
+            )}
 
-              <div id="message-warning"> Error boy</div>
-              <div id="message-success">
-                <i className="fa fa-check"></i>Your message was sent, thank you!
+            {submitted && (
+              <div id="message-success" style={{ display: "block" }}>
+                <i className="fa fa-check"></i>
+                Your mail app should open with your message ready to send.{" "}
+                {mailtoHref && (
+                  <a href={mailtoHref}>Click here to open it again</a>
+                )}{" "}
+                or send directly to <a href={`mailto:${email}`}>{email}</a>.
                 <br />
               </div>
-            </div>
+            )}
+          </div>
             <aside className="four columns footer-widgets">
               <div className="widget widget_contact">
                 <h4>Address and Email</h4>
