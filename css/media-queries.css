@@ -236,6 +236,8 @@
    #resume h3, #resume .info { text-align: center; }
       
    .bars { width: 100%; }
+   .skill-group-title { text-align: center; }
+   .skill-tags { justify-content: center; }
 
 
    /* Call To Action Section

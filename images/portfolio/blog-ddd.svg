@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320" width="600" height="320">
+  <defs>
+    <linearGradient id="bgDdd" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1b263b"/>
+      <stop offset="100%" stop-color="#415a77"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="320" fill="url(#bgDdd)"/>
+  <g stroke="#778da9" stroke-width="2" fill="none" stroke-dasharray="6 4">
+    <rect x="70" y="95" width="145" height="145" rx="14"/>
+    <rect x="245" y="95" width="145" height="145" rx="14"/>
+    <rect x="420" y="95" width="115" height="145" rx="14"/>
+  </g>
+  <g fill="#e0e1dd">
+    <circle cx="142" cy="145" r="22" fill="#0762f9"/>
+    <rect x="98" y="182" width="88" height="12" rx="6" opacity="0.8"/>
+    <rect x="112" y="204" width="60" height="10" rx="5" opacity="0.5"/>
+    <circle cx="317" cy="145" r="22" fill="#64dfdf"/>
+    <rect x="273" y="182" width="88" height="12" rx="6" opacity="0.8"/>
+    <rect x="287" y="204" width="60" height="10" rx="5" opacity="0.5"/>
+    <circle cx="477" cy="145" r="20" fill="#ffd166"/>
+    <rect x="442" y="182" width="70" height="12" rx="6" opacity="0.8"/>
+  </g>
+  <path d="M215 168 L245 168 M390 168 L420 168" stroke="#ffd166" stroke-width="3" stroke-linecap="round"/>
+  <text x="36" y="54" fill="#e0e1dd" font-family="Arial, sans-serif" font-size="18" font-weight="bold" letter-spacing="2">DDD · CQRS · EVENT SOURCING</text>
+</svg>

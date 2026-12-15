@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320" width="600" height="320">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#141b41"/>
+      <stop offset="100%" stop-color="#306bac"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="320" fill="url(#bg2)"/>
+  <g stroke="#98b9f2" stroke-width="1.5" opacity="0.35">
+    <line x1="120" y1="110" x2="240" y2="90"/>
+    <line x1="120" y1="110" x2="240" y2="160"/>
+    <line x1="120" y1="110" x2="240" y2="230"/>
+    <line x1="120" y1="210" x2="240" y2="90"/>
+    <line x1="120" y1="210" x2="240" y2="160"/>
+    <line x1="120" y1="210" x2="240" y2="230"/>
+    <line x1="240" y1="90" x2="360" y2="160"/>
+    <line x1="240" y1="160" x2="360" y2="160"/>
+    <line x1="240" y1="230" x2="360" y2="160"/>
+  </g>
+  <g fill="#6fffe9">
+    <circle cx="120" cy="110" r="10"/>
+    <circle cx="120" cy="210" r="10"/>
+    <circle cx="240" cy="90" r="10"/>
+    <circle cx="240" cy="160" r="10"/>
+    <circle cx="240" cy="230" r="10"/>
+    <circle cx="360" cy="160" r="12" fill="#ffd166"/>
+  </g>
+  <polyline fill="none" stroke="#ff6b6b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"
+    points="360,160 395,160 408,148 418,160 430,160 442,95 454,210 466,160 486,160 500,142 514,160 560,160"/>
+  <text x="36" y="54" fill="#e0e7ff" font-family="Arial, sans-serif" font-size="18" font-weight="bold" letter-spacing="2">LSTM · DEEP LEARNING</text>
+</svg>
