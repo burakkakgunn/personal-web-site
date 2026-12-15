@@ -12,9 +12,10 @@ const actionButtonSx = {
   backgroundColor: "transparent",
   color: "#0762f9",
   marginBottom: 0,
-  padding: "6px 10px",
-  fontSize: "0.8rem",
+  padding: "4px 8px",
+  fontSize: "12px",
   fontWeight: 600,
+  minWidth: "auto",
   "&:hover": {
     backgroundColor: "rgba(7, 98, 249, 0.08)",
     color: "#0762f9",
@@ -57,6 +58,9 @@ export default function MediaCard({ item, onReadMore }) {
   return (
     <Card
       sx={{
+        width: "100%",
+        maxWidth: { xs: 340, sm: "100%" },
+        margin: "0 auto",
         height: "100%",
         display: "flex",
         flexDirection: "column",
@@ -73,18 +77,27 @@ export default function MediaCard({ item, onReadMore }) {
       <div>
         <CardMedia
           component="img"
-          sx={{ height: 160, objectFit: "cover" }}
+          sx={{
+            width: "100%",
+            height: { xs: 110, sm: 135, md: 150 },
+            objectFit: "cover",
+            display: "block",
+          }}
           image={item.image || "images/portfolio/blog-ddd.svg"}
           alt={item.title}
         />
-        <CardContent sx={{ paddingBottom: 1 }}>
+        <CardContent
+          sx={{
+            padding: { xs: "12px 14px 4px", md: "16px 16px 8px" },
+          }}
+        >
           <Box
             sx={{
               display: "flex",
               alignItems: "center",
               justifyContent: "space-between",
               gap: 1,
-              marginBottom: 1,
+              marginBottom: 0.75,
               flexWrap: "wrap",
             }}
           >
@@ -92,8 +105,8 @@ export default function MediaCard({ item, onReadMore }) {
               label={isArticle ? "Blog & Experience" : "Project"}
               size="small"
               sx={{
-                height: 22,
-                fontSize: "0.7rem",
+                height: 20,
+                fontSize: "10.5px",
                 fontWeight: 700,
                 backgroundColor: isArticle ? "#e8f0fe" : "#e6f4ea",
                 color: isArticle ? "#0762f9" : "#137333",
@@ -102,7 +115,7 @@ export default function MediaCard({ item, onReadMore }) {
             {(item.readTime || item.date) && (
               <Typography
                 variant="caption"
-                sx={{ color: "#6e7881", fontWeight: 500 }}
+                sx={{ color: "#6e7881", fontWeight: 500, fontSize: "11px" }}
               >
                 {[item.date, item.readTime].filter(Boolean).join(" · ")}
               </Typography>
@@ -115,9 +128,10 @@ export default function MediaCard({ item, onReadMore }) {
               sx={{
                 color: "#0762f9",
                 fontWeight: 700,
+                fontSize: "10.5px",
                 letterSpacing: "0.08em",
                 display: "block",
-                lineHeight: 1.4,
+                lineHeight: 1.35,
                 marginBottom: 0.5,
               }}
             >
@@ -130,10 +144,11 @@ export default function MediaCard({ item, onReadMore }) {
             variant="h6"
             component="div"
             sx={{
-              fontSize: "1.05rem",
+              fontSize: { xs: "14px", md: "15.5px" },
               fontWeight: 700,
               lineHeight: 1.35,
               color: "#222",
+              marginBottom: 0.75,
             }}
           >
             {item.title}
@@ -142,14 +157,26 @@ export default function MediaCard({ item, onReadMore }) {
           <Typography
             variant="body2"
             color="text.secondary"
-            sx={{ lineHeight: 1.55 }}
+            sx={{
+              fontSize: { xs: "12.5px", md: "13px" },
+              lineHeight: 1.5,
+              display: "-webkit-box",
+              WebkitLineClamp: { xs: 2, md: 3 },
+              WebkitBoxOrient: "vertical",
+              overflow: "hidden",
+            }}
           >
             {item.desc}
           </Typography>
         </CardContent>
       </div>
 
-      <CardActions sx={{ padding: "8px 16px 14px" }}>
+      <CardActions
+        sx={{
+          padding: { xs: "4px 10px 10px", md: "6px 14px 12px" },
+          gap: 0.5,
+        }}
+      >
         <Button size="small" sx={actionButtonSx} onClick={handleShare}>
           {copied ? "Link Copied" : "Share"}
         </Button>

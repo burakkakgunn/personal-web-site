@@ -86,8 +86,9 @@ class Portfolio extends Component {
                 sx={{
                   textAlign: "center",
                   color: "#555",
+                  fontSize: { xs: "13.5px", md: "15px" },
                   maxWidth: 640,
-                  margin: "-24px auto 28px",
+                  margin: { xs: "-12px auto 20px", md: "-24px auto 28px" },
                   lineHeight: 1.6,
                 }}
               >
@@ -100,8 +101,8 @@ class Portfolio extends Component {
                   display: "flex",
                   justifyContent: "center",
                   flexWrap: "wrap",
-                  gap: 1.25,
-                  marginBottom: 4,
+                  gap: 1,
+                  marginBottom: { xs: 2.5, md: 4 },
                 }}
               >
                 {FILTERS.map((filter) => {
@@ -114,11 +115,11 @@ class Portfolio extends Component {
                       size="small"
                       sx={{
                         borderRadius: "20px",
-                        padding: "6px 18px",
+                        padding: { xs: "4px 12px", md: "6px 18px" },
                         marginBottom: 0,
                         textTransform: "none",
                         fontWeight: 600,
-                        fontSize: "0.875rem",
+                        fontSize: { xs: "12.5px", md: "13.5px" },
                         backgroundColor: isActive ? "#0762f9" : "#fff",
                         color: isActive ? "#fff" : "#313131",
                         borderColor: isActive ? "#0762f9" : "#d0d7de",
@@ -143,7 +144,7 @@ class Portfolio extends Component {
                     sm: "repeat(2, 1fr)",
                     md: "repeat(3, 1fr)",
                   },
-                  gap: 3,
+                  gap: { xs: 2, md: 3 },
                 }}
               >
                 {visibleItems.map((item, index) => (
@@ -174,7 +175,7 @@ class Portfolio extends Component {
                   alt={selectedItem.title}
                   sx={{
                     width: "100%",
-                    height: 200,
+                    height: { xs: 140, sm: 190 },
                     objectFit: "cover",
                     display: "block",
                   }}
@@ -202,7 +203,7 @@ class Portfolio extends Component {
                     size="small"
                     sx={{
                       height: 22,
-                      fontSize: "0.72rem",
+                      fontSize: "11px",
                       fontWeight: 700,
                       backgroundColor:
                         selectedItem.type === "article" ? "#e8f0fe" : "#e6f4ea",
@@ -216,6 +217,7 @@ class Portfolio extends Component {
                       sx={{
                         color: "#0762f9",
                         fontWeight: 700,
+                        fontSize: "11px",
                         letterSpacing: "0.08em",
                         lineHeight: 1.4,
                       }}
@@ -226,7 +228,11 @@ class Portfolio extends Component {
                   {(selectedItem.date || selectedItem.readTime) && (
                     <Typography
                       variant="caption"
-                      sx={{ color: "#6e7881", marginLeft: "auto" }}
+                      sx={{
+                        color: "#6e7881",
+                        marginLeft: "auto",
+                        fontSize: "12px",
+                      }}
                     >
                       {[selectedItem.date, selectedItem.readTime]
                         .filter(Boolean)
@@ -238,7 +244,12 @@ class Portfolio extends Component {
                 <Typography
                   variant="h6"
                   component="span"
-                  sx={{ fontWeight: 700, color: "#1a1a1a", lineHeight: 1.35 }}
+                  sx={{
+                    fontWeight: 700,
+                    fontSize: { xs: "17px", md: "19px" },
+                    color: "#1a1a1a",
+                    lineHeight: 1.35,
+                  }}
                 >
                   {selectedItem.title}
                 </Typography>
@@ -251,6 +262,7 @@ class Portfolio extends Component {
                     variant="body1"
                     sx={{
                       color: "#333",
+                      fontSize: "14.5px",
                       lineHeight: 1.75,
                       marginBottom:
                         idx < selectedParagraphs.length - 1 ? 2 : 2.5,
@@ -268,6 +280,7 @@ class Portfolio extends Component {
                         label={tag}
                         size="small"
                         sx={{
+                          fontSize: "12px",
                           backgroundColor: "#f0f4ff",
                           color: "#0762f9",
                           fontWeight: 600,
@@ -290,6 +303,7 @@ class Portfolio extends Component {
                       color: "#0762f9",
                       marginBottom: 0,
                       fontWeight: 600,
+                      fontSize: "13px",
                       "&:hover": {
                         backgroundColor: "rgba(7, 98, 249, 0.08)",
                         color: "#0762f9",
@@ -307,6 +321,7 @@ class Portfolio extends Component {
                     color: "#fff",
                     marginBottom: 0,
                     fontWeight: 600,
+                    fontSize: "13px",
                     "&:hover": {
                       backgroundColor: "#054ec7",
                       color: "#fff",

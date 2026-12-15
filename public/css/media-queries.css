@@ -256,6 +256,11 @@
 
    /* Portfolio Section
    /* ----------------------------------------------------------------- */
+   #portfolio {
+      padding-top: 60px;
+      padding-bottom: 42px;
+   }
+   #portfolio h1 { margin-bottom: 28px; }
    #portfolio-wrapper .columns { margin-bottom: 40px; }
    .popup-modal {	max-width: 85%; }
 
